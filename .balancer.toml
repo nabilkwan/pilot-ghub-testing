@@ -1,0 +1,15 @@
+# The balancer's rules for this project. Only the user changes this file.
+tools = ["rust"]
+high_risk = [".github/**"]
+
+[[checks]]
+name = "format"
+command = ["cargo", "fmt", "--check"]
+
+[[checks]]
+name = "clippy"
+command = ["cargo", "clippy", "--locked", "--all-targets", "--", "-D", "warnings"]
+
+[[checks]]
+name = "tests"
+command = ["cargo", "test", "--locked"]
